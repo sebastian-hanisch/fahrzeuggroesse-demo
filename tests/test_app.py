@@ -41,6 +41,7 @@ def test_app_loads_without_exception_and_shows_the_three_expanders():
     labels = [e.label for e in at.expander]
     assert "🔧 Wie wir das erreichen – vollständiger Methodenvergleich" in labels
     assert "Wie funktioniert diese Demo?" in labels and "📐 Mathematische Formulierung" in labels
+    assert "💬 In einfachen Worten" in labels
     assert [m.label for m in at.metric] == [f"Fahrzeuge bei f = {C.DEFAULT_FIX}", "Distanz (Längeneinheiten)", f"Gesamtkosten f · V + D bei f = {C.DEFAULT_FIX}", "Auslastung der Fahrzeuge"]
 
 

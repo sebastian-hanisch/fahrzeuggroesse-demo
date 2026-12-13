@@ -80,9 +80,20 @@ zu längeren Wegen, und wann ist das gar keine Frage?** Du stellst die **Kapazit
 kostenoptimale und die bei den höchsten gemessenen Fixkosten (f = 400, meist die mit den wenigsten gefundenen Fahrzeugen). Die Aussagen stützen sich auf eine vorgerechnete Messreihe (40 Zellen, je 25 Instanzen, sieben Fixkostenstufen); dazu eine **Formel**, die die Distanz mit zwei Zahlen
 vorhersagt.
 
-Weiter unten: die **Kernfragen** und die Expander **🔧 Wie wir das erreichen – vollständiger Methodenvergleich**, **Wie funktioniert diese Demo?** und **📐 Mathematische Formulierung**.
+Zum Einstieg ohne Fachwörter öffnet **💬 In einfachen Worten** (direkt darunter). Weiter unten: die **Kernfragen** und die Expander **🔧 Wie wir das erreichen – vollständiger Methodenvergleich**, **Wie funktioniert diese Demo?** und **📐 Mathematische Formulierung**.
 """
 )
+
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/fahrzeuggroesse-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Ein Fahrzeug kostet Fixkosten, und jeder gefahrene Kilometer kostet auch. Mit mehr Fahrzeugen werden die Wege kürzer, mit weniger länger. Die Demo rechnet für zufällig erzeugte Kunden drei Lösungen: die kürzeste, die billigste beim gewählten Preis je Fahrzeug und die beim höchsten gemessenen Preis. Zwei Regler stehen im Mittelpunkt: die Kapazitätsreserve, also wie viel Laderaum über der Mindestmenge zur Verfügung steht, und die Fixkosten. Zu sehen ist, wann der Preis wirklich ein Fahrzeug einspart und wann nicht. Dazu sagt eine Faustformel mit zwei angepassten Zahlen die Strecke je Fahrzeuggröße voraus. Die Zahlen gelten für erzeugte Kunden, nicht für einen echten Betrieb.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/fahrzeuggroesse-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
 
 st.caption("🔗 Die Adresszeile oben spiegelt Ihre aktuelle Konfiguration wider – einfach kopieren, um ein Szenario zu teilen.")
 
@@ -405,10 +416,10 @@ bei 0 % Reserve {rc0['front']} von {rc0['zellen']} Zielkonflikt, bei 2 % {rc2['f
     )
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/fahrzeuggroesse-erklaert.json, nicht von Hand ändern)
     st.markdown(
         r"""
-**Lesehilfe.** Gegeben sind ein Depot $0$, Kunden $N = \{1, \dots, n\}$ mit Mengen $d_i$ und Entfernungen $t_{ij}$, eine Kapazität $Q$ und Fixkosten $f$ je genutztes Fahrzeug. Gesucht sind Touren, die jeden Kunden genau einmal bedienen
-und die Gesamtkosten aus Fixkosten und Distanz minimieren; wie viele Fahrzeuge es werden, ist frei.
+**Lesehilfe.** Gegeben sind ein Depot $0$, Kunden $N = \{1, \dots, n\}$ mit Mengen $d_i$ und Entfernungen $t_{ij}$, eine Kapazität $Q$ und Fixkosten $f$ je genutztes Fahrzeug. Gesucht sind Touren, die jeden Kunden genau einmal bedienen und die Gesamtkosten aus Fixkosten und Distanz minimieren; wie viele Fahrzeuge es werden, ist frei.
 
 | Symbol | Bedeutung |
 |---|---|
@@ -418,8 +429,11 @@ und die Gesamtkosten aus Fixkosten und Distanz minimieren; wie viele Fahrzeuge e
 | $f$ | Fixkosten je genutztes Fahrzeug (Längeneinheiten) |
 | $x_{ij}$ | 1, wenn ein Fahrzeug direkt von $i$ nach $j$ fährt |
 | $u_i$ | bis einschließlich $i$ ausgelieferte Menge |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/fahrzeuggroesse-erklaert.html#fachleute)
         """
     )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         """
 $$\\min \\; f \\sum_{j \\in N} x_{0j} + \\sum_{i,j \\in N \\cup \\{0\\}} t_{ij}\\, x_{ij}$$
@@ -442,5 +456,5 @@ st.markdown("---")
 st.caption(
     "Diese Demo ist Teil des Portfolios von [Sebastian Hanisch](https://sebastianhanisch.net) – "
     "Operations Research und Machine Learning ([Über mich](https://sebastianhanisch.net/ueber-mich.html)). "
-    "Mehr zum Thema: [Tourenplanung optimieren](https://sebastianhanisch.net/tourenplanung-optimierung.html)."
+    "Mehr zum Thema: [Transporte kombinieren](https://sebastianhanisch.net/transporte-kombinieren.html)."
 )
