@@ -54,5 +54,5 @@ PRESET_HELP = {
     "Knappe Kapazität, 20 Kunden": "20 Kunden, Depot in der Mitte, 5 Ladungen, 0 % Reserve, f = 100: die Zelle mit dem größten ΔV (0,96); in 24 von 25 Instanzen sinkt die Fahrzeugzahl, die Lösung bei f = 400 ist dort im Mittel 10,6 % länger.",
     "Grenzfall: 2 % Reserve": "20 Kunden, Depot in der Mitte, 3 Ladungen, 2 % Reserve: ein Grenzfall (ΔV 0,16); nur in 4 von 25 Instanzen sinkt die Fahrzeugzahl bis f = 400; die gezeigte Instanz ist eine davon, mit kleinem Kipppunkt.",
     "Genug Reserve": "40 Kunden, Depot am Rand, 5 Ladungen, 10 % Reserve: in keiner der 25 Instanzen sinkt die Fahrzeugzahl bis f = 400.",
-    "Wenige Ladungen": "Wie der Standard, aber 3 statt 5 Ladungen: ΔV 0,56, der rechnerische Kipppunkt liegt im Median bei f* = 13,4 (Standard: 28,9).",
+    "Wenige Ladungen": "Wie der Standard, aber 3 statt 5 Ladungen: ΔV 0,56, der rechnerische Kipppunkt liegt im Median bei f* = 13,5 (Standard: 28,9).",
 }

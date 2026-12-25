@@ -1,5 +1,6 @@
 """Live-Analyse einer Instanz (kürzeste, gewählte und die Lösung bei f = 400), Kennzahlen und Verdikte als reine Funktionen: verdict_*(...) -> (Art, Text)."""
 
+import math
 import time
 from dataclasses import dataclass
 
@@ -80,7 +81,7 @@ def utilisation(inst: M.Instance, sol: Sol) -> float:
 
 
 def tipping_point(f0: Sol, f400: Sol):
-    """Kipppunkt der beiden Lösungen in Längeneinheiten je Fahrzeug: ab diesem f ist die mit weniger Fahrzeugen die billigere (gleiche Gesamtkosten bei f* = ΔD / ΔV).
+    """Kipppunkt der beiden Lösungen in Längeneinheiten je Fahrzeug: bei f* = ΔD / ΔV sind die Gesamtkosten gleich, darüber ist die mit weniger Fahrzeugen die billigere.
     None, wenn die Lösung bei f = 400 nicht weniger Fahrzeuge hat; 0, wenn sie bei weniger Fahrzeugen auch nicht länger ist."""
     dv = f0.vehicles - f400.vehicles
     if dv <= 0:
@@ -142,9 +143,12 @@ def verdict_instance(settings: Settings, a: Analysis):
     if tp <= 0:
         return "info", (f"Auf dieser Instanz ist die Lösung mit {f400.vehicles} statt {f0.vehicles} Fahrzeugen nicht länger ({km(f400.dist)} gegen {km(f0.dist)} Längeneinheiten): "
                         "kein Zielkonflikt, die Suche fand die kürzeste Lösung bei f = 0 nicht mit den wenigsten Fahrzeugen.")
+    if math.isclose(settings.fix, tp, rel_tol=0.0, abs_tol=1e-9):
+        choice = f"Bei dem gewählten f = {settings.fix} wären beide gleich teuer."
+    else:
+        choice = f"Bei dem gewählten f = {settings.fix} wäre das {'die mit weniger' if settings.fix > tp else 'die mit mehr'} Fahrzeugen."
     return "info", (f"Auf dieser Instanz fand die Suche {f0.vehicles} Fahrzeuge bei {km(f0.dist)} Längeneinheiten (f = 0) und {f400.vehicles} bei {km(f400.dist)} (f = 400). "
-                    f"Gleiche Gesamtkosten haben beide bei f* = {R.num(tp)}; ab diesem f ist die Lösung mit weniger Fahrzeugen die billigere. Bei dem gewählten f = {settings.fix} "
-                    f"wäre das {'die mit weniger' if settings.fix > tp else 'die mit mehr'} Fahrzeugen.")
+                    f"Gleiche Gesamtkosten haben beide bei f* = {R.num(tp)}; darüber ist die Lösung mit weniger Fahrzeugen die billigere. {choice}")
 
 
 def verdict_hebel():

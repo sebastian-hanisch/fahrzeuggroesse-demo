@@ -236,7 +236,7 @@ st.markdown("---")
 st.markdown("## ❓ Kernfrage 3: Welche Distanz sagt die Formel voraus?")
 fm = R.load()["formel"]
 st.markdown(
-    "Struktur einer Kontinuumsnäherung (Daganzo; Konstanten und Gültigkeitsbedingungen der Literatur nicht nachgeprüft): **D(Q) ≈ a · 2 · r̄ · Σd / Q + b · √(n · A)**. Der erste Summand ist die Strecke zwischen Depot und Gebiet "
+    "Struktur einer Kontinuumsnäherung, in Anlehnung an Gl. 8 der Übersicht von Ansari u. a. (2017, arXiv 1706.05448): **D(Q) ≈ a · 2 · r̄ · Σd / Q + b · √(n · A)**. Der erste Summand ist die Strecke zwischen Depot und Gebiet "
     "(jede Ladung fährt hin und zurück, r̄ = mittlerer Abstand Kunde–Depot), der zweite die Strecke im Gebiet (A = Gebietsfläche). **a und b sind hier angepasst, nicht übernommen.**"
 )
 kind, text = E.verdict_formel()
@@ -343,7 +343,8 @@ with st.expander("🔧 Wie wir das erreichen – vollständiger Methodenvergleic
         for c_ in R.cells(False):
             rows.append({"Zelle": c_["ci"], "Kunden": c_["n"], "Depot": "Rand" if c_["depot"] == "rand" else "Mitte", "Ladungen": c_["k"], "Reserve (%)": round(100 * c_["s"]), "Q (Mittel)": c_["Q"],
                          "ΔV": c_["dV"], "Klasse": R.KLASS_LABEL[c_["klass"]] if c_["ampel"] else "–", "Instanzen mit weniger Fahrzeugen": c_["n_front_inst"],
-                         "rechnerischer Kipppunkt f* (Median)": c_["fpair_median"], "Distanz bei f = 400 (%)": c_["dD_all"], "Fahrzeuge über Schranke bei f = 0": c_["excess0"]})
+                         # vorab wie in den Texten gerundet (R.num): die Tabelle allein würde 13,45 als 13,4 zeigen
+                         "rechnerischer Kipppunkt f* (Median)": None if c_["fpair_median"] is None else float(R.num(c_["fpair_median"], 1).replace(",", ".")), "Distanz bei f = 400 (%)": c_["dD_all"], "Fahrzeuge über Schranke bei f = 0": c_["excess0"]})
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch",
                      column_config={"ΔV": st.column_config.NumberColumn(format="%.2f"), "Distanz bei f = 400 (%)": st.column_config.NumberColumn(format="%.2f"), "rechnerischer Kipppunkt f* (Median)": st.column_config.NumberColumn(format="%.1f"),
                                     "Fahrzeuge über Schranke bei f = 0": st.column_config.NumberColumn(format="%.2f"), "Q (Mittel)": st.column_config.NumberColumn(format="%.0f")})
@@ -406,12 +407,13 @@ bei 0 % Reserve {rc0['front']} von {rc0['zellen']} Zielkonflikt, bei 2 % {rc2['f
 | Ein Fahrzeugtyp, unbegrenzt viele Fahrzeuge | Kein Flottenmix (nicht belegt), keine begrenzte Fahrzeugzahl | nicht gemessen |
 | Zufallsinstanzen, euklidisch, keine Zeitfenster, keine Servicezeit | Zeitfenster und echte Straßennetze verändern die Packbarkeit; nicht gemessen | Ausbau |
 | Nur 20 und 40 Kunden | Für größere Instanzen keine Aussage; die Formel ist nur in 16 Zellen (20 und 40 Kunden, Reserve 10 %, f = 0) getestet | Kernfrage 3 |
-| Formel: a und b angepasst | Konstanten und Gültigkeitsbedingungen der Literatur sind nicht nachgeprüft; die Anpassung gilt für diesen Generator, getestet in denselben Zellen mit anderen Zufalls-Seeds | Kernfrage 3 |
+| Formel: a und b angepasst | Die Näherung der Übersicht ist asymptotisch (viele Kunden); ein Zahlenwert für a und b ist nicht übernommen. Die Anpassung gilt für diesen Generator, getestet in denselben Zellen mit anderen Zufalls-Seeds | Kernfrage 3 |
 | OR-Tools | Im Mittel über der eigenen Suche (in einem Teil der Läufe gleich) bei 3 s bzw. 6 s je Einstellung; die eigene Kette brauchte je Fixkostenstufe weniger Zeit, gleiche Zeit ist nicht gemessen: keine Rangfolge, keine Obergrenze | Tab OR-Tools |
 | Rechenzeiten | Auf anderen Rechnern anders; auf Streamlit Cloud nicht gemessen | Eine Instanz |
 
-**Literatur (nur Zusammenfassungen gelesen, keine Volltexte):** Daganzo 1984, *The length of tours in zones of different shapes* (Transportation Research B 18); Golden, Assad, Levy, Gheysens 1984, *The fleet size and mix vehicle routing problem*
-(Computers & Operations Research 11). Die Struktur der Formel (Strecke zum Gebiet plus Strecke im Gebiet) steht in der Übersichtsarbeit arXiv 1706.05448; Zahlenwerte der Konstanten und eine Gültigkeitsbedingung ließen sich dort nicht finden. Die Demo bildet keinen Literaturvergleich.
+**Literatur.** Ansari, S., Başdere, M., Li, X., Ouyang, Y., Smilowitz, K. (2017): *Advancements in Continuum Approximation Models for Logistics and Transportation Systems: 1996–2016*, arXiv 1706.05448, Abschnitt 3.1.
+Gleichung 8 gibt die erwartete Gesamtstrecke aller Fahrzeuge als 2·r·(v̄/V)·N + k·√(T·N) an (r = Abstand Depot–Gebietsmitte, v̄ = erwartete Menge je Kunde, V = Kapazität, N = Kundenzahl, T = Gebietsfläche, k hängt von der Metrik ab) und beschreibt sie als Ergebnis einer asymptotischen Betrachtung.
+Die Demo lehnt sich daran an: r̄ ist hier der mittlere Abstand Kunde–Depot, Σd die tatsächliche Gesamtmenge, und a und b sind angepasst. Die Demo bildet keinen Literaturvergleich.
 """
     )
 
@@ -445,7 +447,7 @@ $$u_j = u_i + d_j \\quad \\text{falls } x_{ij} = 1 \\;(i, j \\in N), \\qquad u_j
 Dazu gehören Binärbedingungen für $x$, beliebig viele Abgänge und Rückkehren am Depot (unbegrenzte Flotte, ein Fahrzeugtyp) und ein Teiltourverbot (jeder Kreis enthält das Depot; $u$ erfüllt es). Die Zahl der Fahrzeuge ist
 $V = \\sum_j x_{0j}$ und die Distanz $D = \\sum t_{ij} x_{ij}$, die Gesamtkosten also $f V + D$.
 
-**Kipppunkt.** Zwei Lösungen $(V_0, D_0)$ und $(V_1, D_1)$ mit $V_1 < V_0$ und $D_1 > D_0$ haben gleiche Gesamtkosten bei $f^* = (D_1 - D_0) / (V_0 - V_1)$; ab diesem $f$ ist die mit weniger Fahrzeugen billiger.
+**Kipppunkt.** Zwei Lösungen $(V_0, D_0)$ und $(V_1, D_1)$ mit $V_1 < V_0$ und $D_1 > D_0$ haben gleiche Gesamtkosten bei $f^* = (D_1 - D_0) / (V_0 - V_1)$; darüber ist die mit weniger Fahrzeugen billiger.
 
 **Formel.** $\\hat D(Q) = a \\cdot 2 \\bar r \\cdot \\sum_i d_i / Q + b \\sqrt{n A}$ mit $\\bar r$ = mittlerer Abstand Kunde–Depot und $A$ = Gebietsfläche; $a$ und $b$ durch relative kleinste Quadrate angepasst
 (Gewicht $1 / D^2$). Die Fahrzeugzahl folgt aus $\\hat V(Q) = \\lceil \\sum_i d_i / Q \\rceil$. Dieser Block ist das vollständige Modell für ein Fahrzeug der Kapazität $Q$; die eigene Suche ist ein Näherungsverfahren und beweist keine Optimalität.

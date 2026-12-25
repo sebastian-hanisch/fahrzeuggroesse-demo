@@ -53,6 +53,13 @@ def test_meldung_instanz_kipppunkt_und_richtung_je_nach_gewaehltem_f():
     assert "die mit weniger Fahrzeugen" in text
 
 
+def test_meldung_instanz_genau_am_kipppunkt_sind_beide_gleich_teuer():
+    f0, f400 = sol("f0", 6, 10000), sol("f400", 5, 10500)        # f* = 50: 6 · 50 + 1000,0 = 5 · 50 + 1050,0
+    a = E.Analysis(None, (f0, sol("sel", 6, 10000, 50), f400), 1.0)
+    _kind, text = E.verdict_instance(E.Settings(fix=50), a)
+    assert "wären beide gleich teuer" in text and "die mit mehr Fahrzeugen" not in text and "darüber ist" in text
+
+
 def test_meldung_instanz_ohne_weniger_fahrzeuge_sagt_nur_gefunden_nicht_bewiesen():
     a = E.Analysis(None, (sol("f0", 6, 10000), sol("sel", 6, 10000, 50), sol("f400", 6, 10000)), 1.0)
     _kind, text = E.verdict_instance(E.Settings(), a)

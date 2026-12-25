@@ -10,7 +10,9 @@ Alle Zahlen der App stammen aus dieser Datei (`tests/test_claims.py` rechnet sie
 """
 
 import json
+import math
 import pathlib
+from decimal import ROUND_HALF_UP, Decimal
 from functools import lru_cache
 
 import fgr_constants as C
@@ -73,6 +75,9 @@ def percent_key(value):
 
 
 def num(x, digits=1, sign=False):
+    """Zahl mit Dezimalkomma, kaufmännisch gerundet. Der Gleitkommarest wird vorher abgeschnitten (12 Stellen), sonst würde 0,034999999999999996 zu 0,03 statt 0,04."""
+    if math.isfinite(x):
+        x = Decimal(format(float(x), ".12g")).quantize(Decimal(1).scaleb(-digits), rounding=ROUND_HALF_UP)
     return (f"{x:+.{digits}f}" if sign else f"{x:.{digits}f}").replace(".", ",")
 
 

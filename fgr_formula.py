@@ -1,4 +1,4 @@
-"""Kontinuumsformel für die Distanz und die Fahrzeugzahl (Struktur nach Daganzo, Konstanten a und b hier angepasst, nicht übernommen).
+"""Kontinuumsformel für die Distanz und die Fahrzeugzahl (in Anlehnung an Gl. 8 in Ansari u. a. 2017, arXiv 1706.05448, Abschnitt 3.1; Konstanten a und b hier angepasst).
 
   D(Q) ≈ a · 2 · r̄ · Σd / Q + b · √(n · A)
 

@@ -88,6 +88,13 @@ def test_ortools_orakel_und_mengen_abschnitte_haben_ihre_zaehlungen():
         assert all(dist[str(s)]["cells"] == 8 and dist[str(s)]["m"] == 64 for s in C.RESERVE_OPTIONS)
 
 
+def test_zahlen_runden_kaufmaennisch_trotz_gleitkommarest():
+    """ΔV bei 5 % Reserve ist 7 von 200 = 0,035; die Datei speichert 0.034999999999999996, angezeigt werden muss 0,04."""
+    dv = R.load()["factors"]["s"]["0.05"]["dV_mean"]
+    assert dv == pytest.approx(7 / 200) and R.num(dv, 2) == "0,04" and R.num(0.035, 2) == "0,04"
+    assert R.num(0.305, 2) == "0,31" and R.num(-0.125, 2) == "-0,13" and R.num(2.5, 0) == "3" and R.num(1.0, 1, True) == "+1,0"
+
+
 def test_neue_felder_kipppunkt_paar_bias_orakel_und_ort_sind_in_sich_stimmig():
     for c in DATA["cells"]:
         if c["n_front_inst"]:

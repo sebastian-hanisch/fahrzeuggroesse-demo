@@ -43,6 +43,10 @@ def test_app_loads_without_exception_and_shows_the_three_expanders():
     assert "Wie funktioniert diese Demo?" in labels and "📐 Mathematische Formulierung" in labels
     assert "💬 In einfachen Worten" in labels
     assert [m.label for m in at.metric] == [f"Fahrzeuge bei f = {C.DEFAULT_FIX}", "Distanz (Längeneinheiten)", f"Gesamtkosten f · V + D bei f = {C.DEFAULT_FIX}", "Auslastung der Fahrzeuge"]
+    col = "rechnerischer Kipppunkt f* (Median)"                             # die Tabelle aller Zellen rundet wie die Texte (13,45 -> 13,5, nicht 13,4)
+    shown = next(d.value[col] for d in at.dataframe if col in d.value.columns)
+    want = [c["fpair_median"] for c in R.cells(False)]
+    assert [f"{x:.1f}".replace(".", ",") for x, w in zip(shown, want) if w is not None] == [R.num(w, 1) for w in want if w is not None]
 
 
 @pytest.mark.parametrize("name", list(C.PRESETS))
